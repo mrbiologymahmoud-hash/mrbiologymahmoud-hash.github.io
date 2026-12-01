@@ -38,13 +38,13 @@ body {
     width: calc(100% + 16px);
     height: calc(100% + 16px);
     object-fit: cover;
-    object-position: 50% 25%;
-    filter: grayscale(30%) brightness(.48) saturate(.85) blur(4px);
+    object-position: 50% 30%;
+    filter: brightness(.6) saturate(.9);
 }
 .pf-hero-shade {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(12,14,13,.15) 0%, rgba(12,14,13,.55) 55%, rgba(12,14,13,.92) 100%);
+    background: linear-gradient(180deg, rgba(12,14,13,.2) 0%, rgba(12,14,13,.6) 50%, rgba(12,14,13,.94) 100%);
 }
 .pf-hero-body { position: relative; padding: 28px; width: 100%; }
 @media (min-width: 768px) { .pf-hero-body { padding: 44px; } }
@@ -243,3 +243,42 @@ body {
     font-size: 12.5px;
     line-height: 1.9;
 }
+
+/* Hero video: wide screens show the vertical video as a framed panel over a blurred backdrop */
+.pf-hero { background: #0c0e0d url(hero-poster.jpg) center / cover no-repeat; }
+@media (min-width: 768px) {
+    .pf-hero::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: url(hero-poster.jpg) center / cover no-repeat;
+        filter: blur(28px) brightness(.4) saturate(.9);
+        transform: scale(1.15);
+    }
+    .pf-hero-img {
+        inset: auto;
+        left: 44px;
+        top: 44px;
+        bottom: 44px;
+        width: 290px;
+        height: auto;
+        border-radius: 14px;
+        object-fit: cover;
+        object-position: 50% 40%;
+        filter: none;
+        box-shadow: 0 10px 40px rgba(0,0,0,.5);
+    }
+    .pf-hero-shade { background: linear-gradient(270deg, rgba(12,14,13,.55) 0%, rgba(12,14,13,.1) 100%); }
+    .pf-hero-body { padding-left: 400px; }
+}
+
+/* About: a still from the video sits behind the intro text */
+.pf-about {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    padding: 28px 22px;
+    border: 1px solid #2c302e;
+    background: linear-gradient(270deg, rgba(12,14,13,.93) 0%, rgba(12,14,13,.88) 55%, rgba(12,14,13,.7) 100%), url(about-bg.jpg) center 35% / cover no-repeat;
+}
+@media (min-width: 768px) { .pf-about { padding: 40px 44px; } }
