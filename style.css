@@ -282,3 +282,57 @@ body {
     background: linear-gradient(270deg, rgba(12,14,13,.93) 0%, rgba(12,14,13,.88) 55%, rgba(12,14,13,.7) 100%), url(about-bg.jpg) center 35% / cover no-repeat;
 }
 @media (min-width: 768px) { .pf-about { padding: 40px 44px; } }
+
+/* Faded photos behind the portfolio text */
+.pf-feature-section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid #2c302e;
+    border-radius: 16px;
+    background-color: #101211;
+}
+.pf-feature-section { padding: clamp(20px, 4vw, 36px); }
+.pf-feature-section .pf-feature-photo {
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    right: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    object-fit: cover;
+    opacity: .27;
+}
+.pf-feature-section .pf-skills-photo {
+    height: min(100%, 500px);
+    object-position: 68% 20%;
+    mask-image: linear-gradient(#000 18%, #000 66%, transparent);
+}
+.pf-feature-section .pf-experience-photo {
+    height: min(100%, 600px);
+    object-position: 58% 28%;
+    mask-image: linear-gradient(#000 12%, #000b 55%, transparent);
+}
+.pf-filming-tile { padding: 0; gap: 0; overflow: hidden; justify-content: space-between; }
+.pf-filming-photo { display: block; width: 100%; height: auto; }
+.pf-filming-copy { display: grid; gap: 6px; padding: 18px; }
+@media (min-width: 700px) {
+    .pf-feature-section .pf-skills-photo {
+        height: 100%;
+        mask-image: linear-gradient(90deg, #000 0%, #000 32%, #000b 63%, #0005 100%);
+        opacity: .43;
+        object-position: 50% 16%;
+    }
+    .pf-feature-section .pf-experience-photo {
+        left: 0;
+        right: auto;
+        width: 62%;
+        height: min(100%, 660px);
+        object-position: 54% 34%;
+        mask-image: linear-gradient(90deg, #000 15%, #000 36%, transparent), linear-gradient(#000 50%, transparent);
+        mask-composite: intersect;
+        opacity: .48;
+    }
+}
